@@ -1,0 +1,16 @@
+# Pages checked by linkwatch. The API token secret comes from the
+# LINKWATCH_JWT_SECRET environment variable, never from this file.
+listen: ":8090"
+interval: 1m
+timeout: 10s
+export_dir: /tmp
+targets:
+  - name: shop
+    url: https://shop.example.com/
+  - name: blog
+    url: https://blog.example.com/
+  - name: api-health
+    url: https://api.example.com/healthz
+  - name: old-landing
+    url: https://example.com/launch
+    expect_status: 301

@@ -1,0 +1,19 @@
+name: CI
+
+on: [pull_request, workflow_dispatch]
+
+jobs:
+  linkwatch:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-go@v3
+        with:
+          go-version: "1.19"
+          cache: true
+          cache-dependency-path: go.sum
+      - run: go vet ./...
+      - run: go test ./...
