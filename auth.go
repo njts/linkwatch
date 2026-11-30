@@ -7,14 +7,14 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"github.com/golang-jwt/jwt/v4"
+	"github.com/golang-jwt/jwt/v5"
 )
 
 // Claims are the claims of an API token, signed with HS256 using
 // LINKWATCH_JWT_SECRET. Scope is "read" or "write"; write includes read.
 type Claims struct {
 	Scope string `json:"scope"`
-	jwt.StandardClaims
+	jwt.RegisteredClaims
 }
 
 // parseToken checks a signed token and returns its claims.
