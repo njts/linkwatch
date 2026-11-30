@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/golang-jwt/jwt/v4"
+	"github.com/golang-jwt/jwt/v5"
 )
 
 var testSecret = []byte("test-only-secret")
@@ -24,10 +24,10 @@ func signToken(t *testing.T, scope string, expires time.Time, secret []byte) str
 	t.Helper()
 	claims := Claims{
 		Scope: scope,
-		StandardClaims: jwt.StandardClaims{
+		RegisteredClaims: jwt.RegisteredClaims{
 			Subject:   "ops",
-			IssuedAt:  time.Now().Unix(),
-			ExpiresAt: expires.Unix(),
+			IssuedAt:  jwt.NewNumericDate(time.Now()),
+			ExpiresAt: jwt.NewNumericDate(expires),
 		},
 	}
 	signed, err := jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString(secret)
